@@ -5,7 +5,11 @@ Diagnosis-Guided Hypergraph Learning for Tumor Prognosis".
 ## Folder structures
 
 ```
-Diagnostic_model_weight #This folder contains the weights of our trained diagnostic models (CLAM) for the binary claasification task (normal vs. tumor) on three cancer types (i.e., BRCA, HCC, CRC) of datasets, which are used to obtain the low-cost pathological spatial knowledge for subsequent prognosis task and model's interpretability validation.
+Diagnostic_model_weight
+
+#This folder contains the weights of our trained diagnostic models (CLAM) for the binary claasification task (normal vs. tumor)
+on three cancer types (i.e., BRCA, HCC, CRC) of datasets, which are used to obtain the low-cost pathological spatial knowledge for
+subsequent prognosis task and model's interpretability validation.
   
 DGP-master
   │  environment.yaml
