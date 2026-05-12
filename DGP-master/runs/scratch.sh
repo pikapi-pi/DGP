@@ -5,7 +5,6 @@ checkpoint_path=*****####*******
 echo "training from scratch via main.py"
 
 for arch in "HGAT"; do
-  for mask_value in 0.0 ; do
     for i in 0 1 2 3 4 5 6 7 8 9;  do
       CUDA_LAUNCH_BLOCKING=1 python ../main.py \
         --dataset BRCA \
@@ -23,14 +22,11 @@ for arch in "HGAT"; do
         --device 0 \
         --just_test True \
         --test_cohort PC6 \
-        --mask_value ${mask_value} \
-        --checkpoint_path ../interpre_results_new/${arch}/BRCA_external/Fold_${i}_internal_0.0/model_CI_best.pth.tar \
+        --checkpoint_path ../model_CI_best.pth.tar \
         --task task_3_prognosis \
         --data_root_dir ${data_root_dir} \
         --save_model \
         --exist_ok \
     # --picked_method loss \
     done
-  done
-
 done

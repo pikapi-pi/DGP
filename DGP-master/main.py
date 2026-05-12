@@ -30,17 +30,10 @@ def create_save_dir(args):
     print(args.base_save_dir)
     dir1 = f'{args.arch}'
     dir2 = f'Fold_{args.fold}_internal_{args.mask_value}'
-    # dir2 = f"Fold_{args.fold}_{args.discover_cohort}_{args.mask_value}"
+
     dir3 = f"{args.dataset}_external"
-    # dir3 = f"{args.dataset}"
-    # dir4 = f"num_hyperedge_{args.Num_hyperedge}"
-    # if "MIX" in args.split_dir:
-    #     dir5 = f"internal_{args.discover_cohort}_Loss_{args.loss}"
-    # else:
-    #     dir5 = f"external_{args.discover_cohort}_Loss_{args.loss}"
+
     args.save_dir = str(Path(args.base_save_dir) / dir1 / dir3 / dir2)
-    # args.save_dir = str(Path(args.base_save_dir) / dir1 / dir5 / dir2 / dir3)
-    # args.save_dir = str(Path(args.base_save_dir) / dir1 / dir4 )
     print(f"save_dir: {args.save_dir}")
 
 
@@ -69,17 +62,16 @@ def get_datasets(args):
                                                      ignore=[])
     elif args.task == "task_3_prognosis":
         args.n_classes = 4  # 采用分箱法，分为四个箱子
-        # print(os.path.join("/media/oasis/DATA_1/diagnosis_guided_prognosis/CLAM-master/heatmaps/heatmap_raw_results/HEATMAP_OUTPUT", "TCGA"))
-        # assert 0==1, f""
-        dataset = Generic_MIL_Dataset(csv_path=f'../dataset_csv/{args.dataset}/prognosis_MIX_BRCA_1.csv',
+
+        dataset = Generic_MIL_Dataset(csv_path=f'dataset_csv/{args.dataset}/prognosis_CRC.csv',
                                       data_dir=os.path.join(args.data_root_dir, args.dataset),
                                       mask_value=args.mask_value,
-                                                     shuffle=False,
-                                                     seed=args.seed,
-                                                     print_info=True,
-                                                     label_dict={"0": 0, '1': 1, '2': 2, '3': 3},
-                                                     patient_strat=True,
-                                                     ignore=[])
+                                      shuffle=False,
+                                      seed=args.seed,
+                                      print_info=True,
+                                      label_dict={"0": 0, '1': 1, '2': 2, '3': 3},
+                                      patient_strat=True,
+                                      ignore=[])
 
     else:
         raise NotImplementedError
@@ -87,7 +79,7 @@ def get_datasets(args):
                           csv_path='{}/splits_{}.csv'.format(args.split_dir, args.fold), combine_trainval=args.combine_trainval)
     if not test_dataset:
         # print(args.test_cohort)
-        csv_path = f"../dataset_csv/{args.dataset}/prognosis_{args.test_cohort}_BRCA.csv"
+        csv_path = f"dataset_csv/{args.dataset}/prognosis_{args.test_cohort}_BRCA.csv"
         slide_data = pd.read_csv(csv_path)
         test_dataset = Generic_Split(slide_data,
                                      data_dir=os.path.join(args.data_root_dir, args.dataset),
